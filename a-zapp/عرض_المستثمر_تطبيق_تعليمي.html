@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عرض تقديمي — تطبيق تعليمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:    #C9A84C;
+    --gold2:   #E8C96A;
+    --dark:    #0A0E1A;
+    --dark2:   #111827;
+    --card:    #151C2E;
+    --card2:   #1A2340;
+    --blue:    #1E6FD9;
+    --blue2:   #3B82F6;
+    --text:    #F0F4FF;
+    --muted:   #8899BB;
+    --border:  rgba(201,168,76,0.2);
+    --glow:    rgba(201,168,76,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .nav-dots {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--muted); cursor: pointer;
+    transition: all 0.3s; border: none;
+  }
+  .nav-dot.active { background: var(--gold); transform: scale(1.4); }
+  .slide-counter {
+    font-size: 0.8rem; color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* ── SLIDES ── */
+  .slides-wrapper {
+    padding-top: 64px;
+  }
+
+  section.slide {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── BG EFFECTS ── */
+  .bg-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index:0;
+  }
+
+  /* ── SLIDE 1: HERO ── */
+  #s1 {
+    background: radial-gradient(ellipse at 30% 50%, #0D1F3C 0%, var(--dark) 70%);
+    text-align: center; align-items: center;
+  }
+  #s1 .orb1 { width:500px;height:500px; background:rgba(30,111,217,0.12); top:-100px; right:-100px; }
+  #s1 .orb2 { width:300px;height:300px; background:rgba(201,168,76,0.08); bottom:-50px; left:-50px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    padding: 6px 20px; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 600;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff 30%, var(--gold2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s 0.15s ease both;
+  }
+  .hero-sub {
+    font-size: 1.2rem; color: var(--muted); max-width: 600px;
+    line-height: 1.8; margin-bottom: 48px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center;
+    animation: fadeDown 0.8s 0.45s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.4rem; font-weight: 800; color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px; position: relative; z-index:1;
+  }
+  .section-label::before {
+    content:''; width:30px; height:2px; background: var(--gold);
+    display: inline-block;
+  }
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; color: #fff;
+    margin-bottom: 12px; position: relative; z-index:1;
+  }
+  .section-sub {
+    color: var(--muted); font-size: 1rem; line-height: 1.8;
+    margin-bottom: 48px; max-width: 600px; position: relative; z-index:1;
+  }
+
+  /* ── SLIDE 2: PROBLEM ── */
+  #s2 { background: var(--dark2); }
+  #s2 .orb1 { width:400px;height:400px;background:rgba(239,68,68,0.06);top:0;left:0; }
+
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+    position: relative; z-index:1;
+  }
+  .problem-card {
+    background: var(--card);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 16px; padding: 28px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .problem-card:hover { transform: translateY(-4px); border-color: rgba(239,68,68,0.5); }
+  .problem-icon { font-size: 2rem; margin-bottom: 16px; }
+  .problem-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color:#fff; }
+  .problem-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── SLIDE 3: SOLUTION ── */
+  #s3 {
+    background: radial-gradient(ellipse at 70% 30%, #0D2040 0%, var(--dark) 70%);
+  }
+  #s3 .orb1 { width:400px;height:400px;background:rgba(30,111,217,0.1);top:-50px;left:-50px; }
+
+  .phone-mockup {
+    position: relative; z-index:1;
+    width: 220px; flex-shrink:0;
+  }
+  .phone-frame {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 36px; padding: 12px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    aspect-ratio: 9/19;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .phone-screen {
+    background: linear-gradient(180deg, #C9843A 0%, #E8A84C 40%, #FAF0E6 40%);
+    border-radius: 26px; flex:1;
+    display: flex; flex-direction: column; overflow: hidden;
+    position: relative;
+  }
+  .phone-top-bar { height: 40px; background: #C9843A; display:flex; align-items:center; justify-content:center; }
+  .phone-progress { width:60%; height:4px; background:rgba(255,255,255,0.3); border-radius:2px; margin: 0 auto; }
+  .phone-img-area {
+    height: 110px;
+    background: linear-gradient(135deg, #C9A84C33, #1E6FD933);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 2.5rem;
+  }
+  .phone-card {
+    flex:1; background:#FAF0E6;
+    padding: 12px; display:flex; flex-direction:column; gap:8px;
+  }
+  .phone-word { font-family:'Tajawal',sans-serif; font-weight:800; font-size:1rem; color:#1A0A00; }
+  .phone-type { font-size:0.65rem; color:#8C6A4E; }
+  .phone-divider { height:1px; background:#DDD; }
+  .phone-arabic { font-size:0.85rem; color:#1A0A00; text-align:center; font-weight:600; }
+  .phone-btn {
+    background: #C9843A; color:#fff; border-radius:10px;
+    padding:8px; text-align:center; font-size:0.7rem; font-weight:700;
+    margin-top: auto;
+  }
+
+  .solution-content { display:flex; gap:60px; align-items:center; position:relative; z-index:1; }
+  .solution-features { flex:1; }
+  .feature-item {
+    display:flex; gap:16px; align-items:flex-start;
+    margin-bottom: 28px;
+    opacity: 0; transform: translateX(20px);
+    animation: slideIn 0.5s ease forwards;
+  }
+  .feature-item:nth-child(1) { animation-delay:0.1s; }
+  .feature-item:nth-child(2) { animation-delay:0.2s; }
+  .feature-item:nth-child(3) { animation-delay:0.3s; }
+  .feature-item:nth-child(4) { animation-delay:0.4s; }
+  .feature-item:nth-child(5) { animation-delay:0.5s; }
+  .feature-icon {
+    width:44px; height:44px; border-radius:12px; flex-shrink:0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(30,111,217,0.2));
+    border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+  }
+  .feature-text h4 { font-size:0.95rem; font-weight:700; color:#fff; margin-bottom:4px; }
+  .feature-text p { font-size:0.83rem; color:var(--muted); line-height:1.6; }
+
+  /* ── SLIDE 4: MARKET ── */
+  #s4 { background: var(--dark2); }
+  #s4 .orb1 { width:500px;height:500px;background:rgba(201,168,76,0.06);bottom:-100px;right:-100px; }
+
+  .market-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; position:relative;z-index:1; }
+  .market-big {
+    background: linear-gradient(135deg, var(--card), var(--card2));
+    border:1px solid var(--border); border-radius:20px; padding:36px;
+    grid-row: span 2;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+  }
+  .market-big .big-num {
+    font-family:'Tajawal',sans-serif; font-size:4rem; font-weight:800;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    line-height:1;
+  }
+  .market-big .big-label { color:var(--muted); font-size:0.9rem; margin-top:8px; margin-bottom:24px; }
+  .market-big .big-desc { font-size:0.85rem; color:var(--muted); line-height:1.8; }
+  .market-small {
+    background: var(--card); border:1px solid rgba(255,255,255,0.06);
+    border-radius:16px; padding:24px;
+  }
+  .market-small .small-num {
+    font-family:'Tajawal',sans-serif; font-size:2rem; font-weight:800; color:var(--gold2);
+  }
+  .market-small .small-label { color:var(--muted); font-size:0.82rem; margin-top:4px; }
+  .market-small .small-desc { color:#aab; font-size:0.82rem; margin-top:10px; line-height:1.6; }
+
+  /* ── SLIDE 5: PRICING ── */
+  #s5 { background: var(--dark); }
+  #s5 .orb1 { width:400px;height:400px;background:rgba(59,130,246,0.08);top:0;right:0; }
+
+  .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; position:relative;z-index:1; }
+  .pricing-card {
+    background: var(--card); border:1px solid rgba(255,255,255,0.06);
+    border-radius:20px; padding:32px; position:relative;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+  .pricing-card:hover { transform: translateY(-6px); }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, #1A2340, #0D1828);
+    box-shadow: 0 0 40px rgba(201,168,76,0.15);
+  }
+  .pricing-badge {
+    position:absolute; top:-14px; right:50%; transform:translateX(50%);
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    color:#000; font-weight:800; font-size:0.75rem;
+    padding:4px 16px; border-radius:50px;
+    white-space:nowrap;
+  }
+  .pricing-tier { color:var(--muted); font-size:0.8rem; font-weight:700; letter-spacing:2px; margin-bottom:16px; }
+  .pricing-price {
+    font-family:'Tajawal',sans-serif; font-size:2.4rem; font-weight:800;
+    color:#fff; line-height:1; margin-bottom:6px;
+  }
+  .pricing-price span { font-size:1rem; color:var(--muted); font-weight:400; }
+  .pricing-duration { color:var(--muted); font-size:0.82rem; margin-bottom:24px; }
+  .pricing-features { list-style:none; }
+  .pricing-features li {
+    padding: 10px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+    font-size:0.85rem; color:#ccd; display:flex; align-items:center; gap:10px;
+  }
+  .pricing-features li::before { content:'✓'; color:var(--gold); font-weight:700; flex-shrink:0; }
+  .pricing-features li.dim::before { content:'–'; color:var(--muted); }
+  .pricing-features li.dim { color:var(--muted); }
+
+  /* ── SLIDE 6: TEAM ── */
+  #s6 { background: var(--dark2); }
+  .team-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; position:relative;z-index:1; }
+  .team-card {
+    background: var(--card); border:1px solid rgba(255,255,255,0.06);
+    border-radius:16px; padding:20px 16px; text-align:center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .team-card:hover { transform:translateY(-4px); border-color:var(--border); }
+  .team-avatar {
+    width:56px; height:56px; border-radius:50%; margin:0 auto 12px;
+    display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(30,111,217,0.2));
+    border:2px solid var(--border);
+  }
+  .team-role { font-size:0.7rem; color:var(--gold); font-weight:700; letter-spacing:1px; margin-bottom:8px; }
+  .team-name { font-size:0.9rem; font-weight:700; color:#fff; margin-bottom:6px; }
+  .team-desc { font-size:0.75rem; color:var(--muted); line-height:1.6; }
+  .team-type {
+    margin-top:12px; padding:4px 10px; border-radius:50px;
+    font-size:0.68rem; font-weight:700; display:inline-block;
+  }
+  .team-type.full { background:rgba(34,197,94,0.15); color:#4ade80; }
+  .team-type.free { background:rgba(251,191,36,0.15); color:#fbbf24; }
+  .team-type.part { background:rgba(99,102,241,0.15); color:#818cf8; }
+
+  /* ── SLIDE 7: TIMELINE ── */
+  #s7 { background: var(--dark); }
+  .timeline { position:relative; z-index:1; }
+  .timeline-track {
+    display:grid; grid-template-columns:repeat(5,1fr);
+    gap:0; position:relative; margin-top:20px;
+  }
+  .timeline-track::before {
+    content:''; position:absolute; top:28px; right:10%; left:10%;
+    height:2px; background:linear-gradient(90deg, var(--gold), var(--blue2));
+    z-index:0;
+  }
+  .timeline-item { text-align:center; padding:0 8px; position:relative; z-index:1; }
+  .timeline-dot {
+    width:56px; height:56px; border-radius:50%; margin:0 auto 16px;
+    background: var(--card2); border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+    position:relative;
+  }
+  .timeline-dot.done { border-color:var(--gold); background:rgba(201,168,76,0.15); }
+  .timeline-month { font-size:0.7rem; color:var(--gold); font-weight:700; margin-bottom:8px; letter-spacing:1px; }
+  .timeline-phase { font-size:0.88rem; font-weight:700; color:#fff; margin-bottom:6px; }
+  .timeline-desc { font-size:0.75rem; color:var(--muted); line-height:1.6; }
+
+  /* ── SLIDE 8: CTA ── */
+  #s8 {
+    background: radial-gradient(ellipse at 50% 40%, #0D1F3C 0%, var(--dark) 70%);
+    text-align:center; align-items:center;
+  }
+  #s8 .orb1 { width:600px;height:600px;background:rgba(201,168,76,0.07);top:50%;left:50%;transform:translate(-50%,-50%); }
+
+  .cta-title {
+    font-family:'Tajawal',sans-serif; font-size:clamp(2rem,5vw,4rem);
+    font-weight:800; line-height:1.2;
+    background:linear-gradient(135deg,#fff 30%,var(--gold2) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:20px; position:relative;z-index:1;
+  }
+  .cta-sub { color:var(--muted); font-size:1.05rem; margin-bottom:48px; max-width:500px; line-height:1.8; position:relative;z-index:1; }
+  .cta-boxes { display:flex; gap:24px; flex-wrap:wrap; justify-content:center; position:relative;z-index:1; }
+  .cta-box {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:16px; padding:24px 32px; text-align:center; min-width:200px;
+  }
+  .cta-box .cta-val {
+    font-family:'Tajawal',sans-serif; font-size:1.8rem; font-weight:800;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    display:block; margin-bottom:4px;
+  }
+  .cta-box .cta-lbl { font-size:0.82rem; color:var(--muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes slideIn {
+    to { opacity:1; transform:translateX(0); }
+  }
+
+  /* ── SCROLL HINT ── */
+  .scroll-hint {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    color:var(--muted); font-size:0.75rem; z-index:50;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100%{transform:translateX(-50%) translateY(0);}
+    50%{transform:translateX(-50%) translateY(-6px);}
+  }
+  .scroll-arrow { font-size:1.2rem; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    section.slide { padding:60px 24px; }
+    .problem-grid,.pricing-grid,.team-grid { grid-template-columns:1fr 1fr; }
+    .timeline-track { grid-template-columns:1fr; }
+    .timeline-track::before { display:none; }
+    .market-grid { grid-template-columns:1fr; }
+    .solution-content { flex-direction:column; }
+    nav { padding:0 20px; }
+    .hero-stats { gap:24px; flex-wrap:wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">📱 تطبيق تعليمي</div>
+  <div class="nav-dots" id="navDots"></div>
+  <div class="slide-counter" id="slideCounter">١ / ٨</div>
+</nav>
+
+<div class="slides-wrapper">
+
+  <!-- ══ SLIDE 1: HERO ══ -->
+  <section class="slide" id="s1" data-label="المقدمة">
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+    <div class="hero-badge">🎓 عرض تقديمي للمستثمر — ٢٠٢٥</div>
+    <h1 class="hero-title">تطبيق تعليمي<br>لتعلم اللغة الإنجليزية</h1>
+    <p class="hero-sub">منصة تفاعلية متكاملة تجمع الصوت والصورة والتمارين الذكية لمساعدة الناطقين بالعربية على إتقان الإنجليزية بسهولة وفعالية.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">+400M</span><span class="stat-label">ناطق بالعربية في العالم</span></div>
+      <div class="stat-item"><span class="stat-num">$6.7B</span><span class="stat-label">حجم سوق تعلم اللغات</span></div>
+      <div class="stat-item"><span class="stat-num">14M+</span><span class="stat-label">تحميل لأقرب منافس</span></div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 2: PROBLEM ══ -->
+  <section class="slide" id="s2" data-label="المشكلة">
+    <div class="bg-orb orb1"></div>
+    <div class="section-label">المشكلة</div>
+    <h2 class="section-title">لماذا يفشل معظم العرب في تعلم الإنجليزية؟</h2>
+    <p class="section-sub">رغم الحاجة الماسة للإنجليزية، تظل نسبة الإتقان منخفضة جداً في العالم العربي بسبب مشاكل واضحة.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">🌐</div>
+        <h3>المحتوى غير مترجم</h3>
+        <p>معظم التطبيقات العالمية مثل Duolingo لا تدعم اللغة العربية بشكل كامل مما يُعيق الفهم العميق.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🔇</div>
+        <h3>غياب الصوت الحقيقي</h3>
+        <p>التطبيقات المتاحة تعتمد على النص فقط دون ربط الكلمة بالنطق الصحيح والصورة التوضيحية.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📉</div>
+        <h3>ضعف الاستمرارية</h3>
+        <p>المتعلم يفقد الحافز بسرعة لغياب نظام تتبع التقدم والمكافآت التي تشجع على الاستمرار.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💸</div>
+        <h3>التكلفة المرتفعة</h3>
+        <p>الكورسات الاحترافية المتاحة بالعربية مكلفة جداً وغير متاحة لشرائح واسعة من المجتمع.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📱</div>
+        <h3>تجربة مستخدم ضعيفة</h3>
+        <p>التطبيقات العربية المتاحة تفتقر لجودة التصميم والتجربة السلسة التي تجذب الجيل الجديد.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🎯</div>
+        <h3>غياب التخصيص</h3>
+        <p>لا يوجد تطبيق يضبط مستوى الصعوبة ومسار التعلم تلقائياً بحسب أداء المستخدم.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 3: SOLUTION ══ -->
+  <section class="slide" id="s3" data-label="الحل">
+    <div class="bg-orb orb1"></div>
+    <div class="section-label">الحل</div>
+    <h2 class="section-title">تجربة تعلّم عربية متكاملة</h2>
+    <div class="solution-content">
+      <!-- Phone Mockup -->
+      <div class="phone-mockup">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-top-bar">
+              <div class="phone-progress"></div>
+            </div>
+            <div style="background:#C9843A;padding:6px;text-align:center;font-size:0.55rem;color:rgba(255,255,255,0.8);">تعلم كلمة جديدة</div>
+            <div class="phone-img-area">🏃</div>
+            <div class="phone-card">
+              <div style="display:flex;align-items:baseline;gap:6px;">
+                <div class="phone-word">careless</div>
+                <div class="phone-type">/ Adjective</div>
+              </div>
+              <div style="display:flex;gap:8px;margin:4px 0;">
+                <div style="width:28px;height:28px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;box-shadow:0 2px 4px rgba(0,0,0,0.1);">🔊</div>
+                <div style="width:28px;height:28px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;box-shadow:0 2px 4px rgba(0,0,0,0.1);">🐌</div>
+              </div>
+              <div class="phone-divider"></div>
+              <div class="phone-arabic">مستهتر / غير مبالي</div>
+              <div class="phone-btn">Next →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="solution-features">
+        <div class="feature-item">
+          <div class="feature-icon">🔊</div>
+          <div class="feature-text">
+            <h4>صوت أصلي + نطق بطيء</h4>
+            <p>كل كلمة مسجّلة بصوت متحدث أصلي مع خيار الإبطاء لإتقان النطق</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🖼️</div>
+          <div class="feature-text">
+            <h4>صور توضيحية ذكية</h4>
+            <p>ربط كل كلمة بصورة واقعية يعزز الحفظ بنسبة 65% مقارنة بالنص فقط</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🧠</div>
+          <div class="feature-text">
+            <h4>تمارين تفاعلية متعددة</h4>
+            <p>اختر الإجابة، رتّب الحروف، اكتب الكلمة — تنوع يمنع الملل</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div class="feature-text">
+            <h4>تتبع التقدم اليومي</h4>
+            <p>خريطة بصرية للتقدم مع مكافآت وشارات تشجع على الاستمرار</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔔</div>
+          <div class="feature-text">
+            <h4>إشعارات ذكية</h4>
+            <p>تذكيرات مخصصة في الوقت المثالي لكل مستخدم لضمان الاستمرارية</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 4: MARKET ══ -->
+  <section class="slide" id="s4" data-label="السوق">
+    <div class="bg-orb orb1"></div>
+    <div class="section-label">حجم السوق</div>
+    <h2 class="section-title">فرصة استثمارية ضخمة</h2>
+    <p class="section-sub">سوق تطبيقات تعلم اللغات ينمو بسرعة، والعالم العربي بالكاد بدأ.</p>
+    <div class="market-grid">
+      <div class="market-big">
+        <div class="big-num">$6.7B</div>
+        <div class="big-label">حجم سوق تعلم اللغات عالمياً 2024</div>
+        <div style="width:100%;background:rgba(255,255,255,0.05);border-radius:8px;overflow:hidden;margin:16px 0;">
+          <div style="height:8px;background:linear-gradient(90deg,var(--gold),var(--blue2));width:72%;border-radius:8px;"></div>
+        </div>
+        <div class="big-desc">ينمو بمعدل 18.7% سنوياً<br>مع توقع وصوله إلى $21B بحلول 2030<br><br>الحصة العربية لا تتجاوز 3% حالياً — <strong style="color:var(--gold)">فجوة ضخمة</strong></div>
+      </div>
+      <div class="market-small">
+        <div class="small-num">400M+</div>
+        <div class="small-label">ناطق بالعربية في العالم</div>
+        <div class="small-desc">جمهور ضخم يحتاج محتوى إنجليزي بلغته الأم</div>
+      </div>
+      <div class="market-small">
+        <div class="small-num">14M</div>
+        <div class="small-label">تحميل ZAmerican (أقرب منافس)</div>
+        <div class="small-desc">يثبت وجود طلب حقيقي — ومع ذلك يفتقر لمميزات كثيرة</div>
+      </div>
+      <div class="market-small">
+        <div class="small-num">68%</div>
+        <div class="small-label">من المستخدمين العرب يفضّلون التعلم بالعربية</div>
+        <div class="small-desc">دراسة GSMA 2023 — الطلب موثّق ومتزايد</div>
+      </div>
+      <div class="market-small">
+        <div class="small-num">#1</div>
+        <div class="small-label">مهارة مطلوبة في سوق العمل العربي</div>
+        <div class="small-desc">الإنجليزية شرط في 80% من الوظائف الاحترافية</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 5: PRICING ══ -->
+  <section class="slide" id="s5" data-label="الخيارات">
+    <div class="bg-orb orb1"></div>
+    <div class="section-label">خيارات الاستثمار</div>
+    <h2 class="section-title">ثلاثة مسارات واضحة</h2>
+    <p class="section-sub">اختر مستوى الاستثمار الذي يناسب رؤيتك — كل خيار يضمن منتجاً قابلاً للطرح في السوق.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">MVP — الخيار الاقتصادي</div>
+        <div class="pricing-price">$12,000 <span>– $17,500</span></div>
+        <div class="pricing-duration">⏱ 3 أشهر تطوير</div>
+        <ul class="pricing-features">
+          <li>تطبيق iOS + Android</li>
+          <li>500+ كلمة مع صوت وصورة</li>
+          <li>3 أنواع تمارين تفاعلية</li>
+          <li>نظام تتبع أساسي</li>
+          <li>Dashboard إداري بسيط</li>
+          <li class="dim">فيديوهات تعليمية</li>
+          <li class="dim">نظام اشتراكات</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">⭐ الأفضل للإطلاق</div>
+        <div class="pricing-tier">النسخة المتوسطة</div>
+        <div class="pricing-price">$19,000 <span>– $25,000</span></div>
+        <div class="pricing-duration">⏱ 5 أشهر تطوير</div>
+        <ul class="pricing-features">
+          <li>تطبيق iOS + Android</li>
+          <li>2000+ كلمة مع صوت وصورة</li>
+          <li>6 أنواع تمارين + اختبارات</li>
+          <li>تتبع تقدم + مكافآت</li>
+          <li>Dashboard احترافي</li>
+          <li>إشعارات ذكية</li>
+          <li class="dim">نظام اشتراكات مدفوع</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">النسخة الكاملة</div>
+        <div class="pricing-price">$28,000 <span>– $40,000</span></div>
+        <div class="pricing-duration">⏱ 7 أشهر تطوير</div>
+        <ul class="pricing-features">
+          <li>تطبيق iOS + Android</li>
+          <li>5000+ كلمة + فيديوهات</li>
+          <li>AI لتخصيص مسار التعلم</li>
+          <li>تتبع تقدم متقدم + تحليلات</li>
+          <li>Dashboard + تقارير مفصلة</li>
+          <li>نظام اشتراكات + AdMob</li>
+          <li>دعم فني + صيانة سنة</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 6: TEAM ══ -->
+  <section class="slide" id="s6" data-label="الفريق">
+    <div class="section-label">الفريق</div>
+    <h2 class="section-title">فريق متكامل وفعّال</h2>
+    <p class="section-sub">فريق صغير ومتخصص يضمن تسليم المشروع في الوقت المحدد وبأعلى جودة.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <div class="team-role">LEAD DEV</div>
+        <div class="team-name">مطور Backend</div>
+        <div class="team-desc">Laravel API، قاعدة البيانات، إدارة المشروع</div>
+        <span class="team-type full">دوام كامل</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">📱</div>
+        <div class="team-role">MOBILE</div>
+        <div class="team-name">مطور Flutter</div>
+        <div class="team-desc">iOS + Android، الصوت، الفيديو، UI</div>
+        <span class="team-type full">دوام كامل</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🎨</div>
+        <div class="team-role">DESIGN</div>
+        <div class="team-name">مصمم UI/UX</div>
+        <div class="team-desc">Figma، نظام تصميم، تجربة المستخدم</div>
+        <span class="team-type free">فريلانس</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">📚</div>
+        <div class="team-role">CONTENT</div>
+        <div class="team-name">محتوى تعليمي</div>
+        <div class="team-desc">كلمات، ترجمة، تسجيل صوتي احترافي</div>
+        <span class="team-type free">فريلانس</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🧪</div>
+        <div class="team-role">QA</div>
+        <div class="team-name">مختبر الجودة</div>
+        <div class="team-desc">اختبار شامل، Bug reports، رفع المتاجر</div>
+        <span class="team-type part">جزئي</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 7: TIMELINE ══ -->
+  <section class="slide" id="s7" data-label="الجدول">
+    <div class="section-label">الجدول الزمني</div>
+    <h2 class="section-title">خمسة أشهر للإطلاق</h2>
+    <p class="section-sub">مراحل تنفيذ واضحة مع مخرجات محددة لكل مرحلة — شفافية كاملة في التسليم.</p>
+    <div class="timeline">
+      <div class="timeline-track">
+        <div class="timeline-item">
+          <div class="timeline-dot done">🎨</div>
+          <div class="timeline-month">الشهر ١</div>
+          <div class="timeline-phase">التصميم</div>
+          <div class="timeline-desc">UI/UX كامل، هيكل قاعدة البيانات، توثيق API</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot done">⚙️</div>
+          <div class="timeline-month">الشهر ٢</div>
+          <div class="timeline-phase">Backend</div>
+          <div class="timeline-desc">Laravel API، نظام المستخدمين، الدروس والاختبارات</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">📱</div>
+          <div class="timeline-month">الشهر ٣-٤</div>
+          <div class="timeline-phase">التطبيق</div>
+          <div class="timeline-desc">Flutter iOS+Android، الصوت، الفيديو، التمارين</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">🖥️</div>
+          <div class="timeline-month">الشهر ٤</div>
+          <div class="timeline-phase">Dashboard</div>
+          <div class="timeline-desc">لوحة التحكم، التقارير، ربط كامل للنظام</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">🚀</div>
+          <div class="timeline-month">الشهر ٥</div>
+          <div class="timeline-phase">الإطلاق</div>
+          <div class="timeline-desc">اختبار شامل، تحسين الأداء، رفع App Store + Play</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 8: CTA ══ -->
+  <section class="slide" id="s8" data-label="الخلاصة">
+    <div class="bg-orb orb1"></div>
+    <h2 class="cta-title">لنبني معاً<br>المنصة العربية الأولى</h2>
+    <p class="cta-sub">استثمار واحد في مشروع رقمي قابل للتوسع إلى ملايين المستخدمين حول العالم العربي.</p>
+    <div class="cta-boxes">
+      <div class="cta-box">
+        <span class="cta-val">5 أشهر</span>
+        <span class="cta-lbl">حتى الإطلاق</span>
+      </div>
+      <div class="cta-box">
+        <span class="cta-val">$19K</span>
+        <span class="cta-lbl">الاستثمار المقترح</span>
+      </div>
+      <div class="cta-box">
+        <span class="cta-val">400M</span>
+        <span class="cta-lbl">مستخدم مستهدف</span>
+      </div>
+      <div class="cta-box">
+        <span class="cta-val">ROI</span>
+        <span class="cta-lbl">عائد قابل للقياس</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- SCROLL HINT -->
+<div class="scroll-hint" id="scrollHint">
+  <span>تمرير للأسفل</span>
+  <span class="scroll-arrow">↓</span>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('navDots');
+  const counter = document.getElementById('slideCounter');
+  const hint = document.getElementById('scrollHint');
+
+  // Build nav dots
+  slides.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-dot' + (i===0?' active':'');
+    btn.title = s.dataset.label || '';
+    btn.onclick = () => s.scrollIntoView({behavior:'smooth'});
+    navDots.appendChild(btn);
+  });
+
+  const dots = document.querySelectorAll('.nav-dot');
+  const arabicNums = ['١','٢','٣','٤','٥','٦','٧','٨'];
+
+  // IntersectionObserver for active slide
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const i = Array.from(slides).indexOf(e.target);
+        dots.forEach((d,j) => d.classList.toggle('active', j===i));
+        counter.textContent = arabicNums[i] + ' / ' + arabicNums[slides.length-1];
+        if(i>0) hint.style.opacity='0';
+        else hint.style.opacity='1';
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
